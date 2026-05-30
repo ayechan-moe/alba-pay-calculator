@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>설정</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <h1>⚙️ 설정</h1>
+    <p class="subtitle">급여 계산 정보를 설정하세요</p>
+
+    <div class="summary-card">
+<label>시급 (원)</label>
+<input id="hourlyWage" type="number" placeholder="10030">
+
+<br><br>
+
+<label>월 목표 금액</label>
+<input id="monthlyGoal" type="number" placeholder="1000000">
+
+<br><br>
+
+<label>근무지</label>
+<input id="workplace" type="text" placeholder="CU 숭실대점">
+    </div>
+
+    <button class="save-btn">저장하기</button>
+
+    <a href="index.html" class="back-btn">🏠 홈으로</a>
+
+</div>
+<script>
+const saveBtn = document.querySelector(".save-btn");
+
+saveBtn.addEventListener("click", () => {
+    const hourlyWage = document.getElementById("hourlyWage").value;
+    const monthlyGoal = document.getElementById("monthlyGoal").value;
+    const workplace = document.getElementById("workplace").value;
+
+    localStorage.setItem("hourlyWage", hourlyWage);
+    localStorage.setItem("monthlyGoal", monthlyGoal);
+    localStorage.setItem("workplace", workplace);
+
+    alert("설정이 저장되었습니다!");
+});
+</script>
+</body>
+</html>

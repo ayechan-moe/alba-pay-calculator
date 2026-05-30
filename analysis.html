@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>급여 분석</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+    <h1>📊 급여 분석</h1>
+    <p class="subtitle">이번 달 급여와 목표 달성률을 확인하세요</p>
+
+    <div class="summary-card">
+        <p>이번 달 총 급여</p>
+        <h2>₩90,270</h2>
+    </div>
+    <div class="summary-card">
+        <p>총 근무 시간</p>
+        <h2>54시간</h2>
+    </div>
+
+    <div class="summary-card">
+        <p>월 목표 금액</p>
+        <h2>₩1,000,000</h2>
+    </div>
+
+    <div class="summary-card">
+        <p>목표 달성률</p>
+        <h2 id="progressNumber">9%</h2>
+
+        <div class="progress-bar">
+            <div id="progressBar" class="progress-fill"></div>
+        </div>
+
+        <p id="goalMessage" class="message">아직 시작 단계예요. 조금씩 쌓아가요 💜</p>
+    </div>
+
+    <div class="summary-card">
+        <p>남은 목표 금액</p>
+        <h2>₩909,730</h2>
+    </div>
+    <div class="summary-card">
+       <p>🏆 이번 달 배지</p>
+       <h2>🔥 열심히 일하는 중</h2>
+    </div>
+
+    <a href="index.html" class="back-btn">🏠 홈으로</a>
+</div>
+<script>
+const progress = 60;
+document.getElementById("progressNumber").textContent = progress + "%";
+document.getElementById("progressBar").style.width = progress + "%";
+const message = document.getElementById("goalMessage");
+
+if (progress < 50) {
+    message.textContent = "아직 시작 단계예요. 조금씩 쌓아가요 💜";
+} else if (progress < 80) {
+    message.textContent = "절반 이상 달성했어요! 조금만 더 힘내요 🔥";
+} else if (progress < 100) {
+    message.textContent = "목표가 거의 눈앞이에요! ✨";
+} else {
+    message.textContent = "축하합니다! 목표를 달성했어요 🎉";
+}
+</script>
+</body>
+</html>

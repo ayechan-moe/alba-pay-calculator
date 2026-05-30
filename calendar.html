@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>캘린더</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <h1>📅 근무 캘린더</h1>
+    <p class="subtitle">날짜를 선택하여 근무 기록을 추가하세요</p>
+
+    <div class="calendar-grid">
+        <div class="day">1</div>
+        <div class="day">2</div>
+        <div class="day">3</div>
+        <div class="day">4</div>
+        <div class="day">5</div>
+        <div class="day">6</div>
+        <div class="day">7</div>
+
+        <div class="day">8</div>
+        <div class="day">9</div>
+        <div class="day">10</div>
+        <div class="day">11</div>
+        <div class="day">12</div>
+        <div class="day">13</div>
+        <div class="day">14</div>
+
+        <div class="day">15</div>
+        <div class="day">16</div>
+        <div class="day">17</div>
+        <div class="day">18</div>
+        <div class="day">19</div>
+        <div class="day">20</div>
+        <div class="day">21</div>
+    </div>
+
+    <a href="index.html" class="back-btn">🏠 홈으로</a>
+
+</div>
+
+<script>
+const days = document.querySelectorAll(".day");
+
+days.forEach(day => {
+    day.addEventListener("click", () => {
+
+        const start = prompt("출근 시간 입력 (예: 09:00)");
+        if (!start) return;
+
+        const end = prompt("퇴근 시간 입력 (예: 18:00)");
+        if (!end) return;
+
+        const breakTime = prompt("휴게 시간(분)");
+        if (!breakTime) return;
+
+        const startHour = parseInt(start.split(":")[0]);
+const endHour = parseInt(end.split(":")[0]);
+
+const workHours = endHour - startHour - (breakTime / 60);
+
+const pay = workHours * 10030;
+
+day.style.background = "#8b5cf6";
+day.style.color = "white";
+
+day.innerHTML = `
+    ${day.textContent}
+    <br>
+    ₩${pay.toLocaleString()}
+`;
+    });
+});
+</script>
+</body>
+</html>
