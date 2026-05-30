@@ -44,9 +44,115 @@
 
 <script>
 const days = document.querySelectorAll(".day");
+days.forEach(day => {
+    const dayNumber = day.textContent;
+    const savedData = localStorage.getItem("day-" + dayNumber);
+
+    if (savedData) {
+        const data = JSON.parse(savedData);
+        day.style.background = "#8b5cf6";
+        day.style.color = "white";
+        day.innerHTML = `
+            ${dayNumber}
+            <br>
+            ₩${data.pay.toLocaleString()}
+        `;
+    }
+});
+days.forEach(day => {
+  day.addEventListener("click", () => {
+    const originalDay = day.textContent.split("₩")[0].trim();
+
+    if (localStorage.getItem("day-" + originalDay)) {
+        const choice = confirm("이 날짜의 기록을 삭제할까요?");
+
+        if (choice) {
+            localStorage.removeItem("day-" + originalDay);
+            day.innerHTML = originalDay;
+            day.style.background = "rgba(255,255,255,0.1)";
+            day.style.color = "white";
+        }
+
+        return;
+    }
+
+    const start = prompt("출근 시간 입력 (예: 09:00)");
+    if (!start) return;
+
+    const end = prompt("퇴근 시간 입력 (예: 18:00)");
+    if (!end) return;
+
+    const breakTime = Number(prompt("휴게 시간(분)"));
+    if (!breakTime) return;
+
+    const startParts = start.split(":");
+    const endParts = end.split(":");
+
+    const startHour = parseInt(startParts[0]);
+    const startMinute = parseInt(startParts[1] || 0);
+
+    const endHour = parseInt(endParts[0]);
+    const endMinute = parseInt(endParts[1] || 0);
+
+    const startTotalMinutes = startHour * 60 + startMinute;
+    const endTotalMinutes = endHour * 60 + endMinute;
+
+    const workHours = (endTotalMinutes - startTotalMinutes - breakTime) / 60;
+
+    const hourlyWage = localStorage.getItem("hourlyWage") || 10030;
+    const pay = workHours * hourlyWage;
+
+    localStorage.setItem("day-" + originalDay, JSON.stringify({
+        pay: pay,
+        hours: workHours
+    }));
+
+    day.style.background = "#8b5cf6";
+    day.style.color = "white";
+
+    day.innerHTML = `
+        ${originalDay}
+        <br>
+        ₩${Math.round(pay).toLocaleString()}
+    `;
+});
+
+</script>
+<script>
+const days = document.querySelectorAll(".day");
+
+days.forEach(day => {
+    const dayNumber = day.textContent.trim();
+    const savedData = localStorage.getItem("day-" + dayNumber);
+
+    if (savedData) {
+        const data = JSON.parse(savedData);
+        day.style.background = "#8b5cf6";
+        day.style.color = "white";
+        day.innerHTML = `
+            ${dayNumber}
+            <br>
+            ₩${Math.round(data.pay).toLocaleString()}
+        `;
+    }
+});
 
 days.forEach(day => {
     day.addEventListener("click", () => {
+        const originalDay = day.textContent.split("₩")[0].trim();
+
+        if (localStorage.getItem("day-" + originalDay)) {
+            const choice = confirm("이 날짜의 기록을 삭제할까요?");
+
+            if (choice) {
+                localStorage.removeItem("day-" + originalDay);
+                day.innerHTML = originalDay;
+                day.style.background = "rgba(255,255,255,0.1)";
+                day.style.color = "white";
+            }
+
+            return;
+        }
 
         const start = prompt("출근 시간 입력 (예: 09:00)");
         if (!start) return;
@@ -54,27 +160,42 @@ days.forEach(day => {
         const end = prompt("퇴근 시간 입력 (예: 18:00)");
         if (!end) return;
 
-        const breakTime = prompt("휴게 시간(분)");
-        if (!breakTime) return;
+        const breakTime = Number(prompt("휴게 시간(분)"));
+        if (isNaN(breakTime)) return;
 
-        const startHour = parseInt(start.split(":")[0]);
-const endHour = parseInt(end.split(":")[0]);
+        const startParts = start.split(":");
+        const endParts = end.split(":");
 
-const workHours = endHour - startHour - (breakTime / 60);
+        const startHour = parseInt(startParts[0]);
+        const startMinute = parseInt(startParts[1] || 0);
 
-const hourlyWage = localStorage.getItem("hourlyWage") || 10030;
-const pay = workHours * hourlyWage;
+        const endHour = parseInt(endParts[0]);
+        const endMinute = parseInt(endParts[1] || 0);
 
-day.style.background = "#8b5cf6";
-day.style.color = "white";
+        const startTotalMinutes = startHour * 60 + startMinute;
+        const endTotalMinutes = endHour * 60 + endMinute;
 
-day.innerHTML = `
-    ${day.textContent}
+        const workHours = (endTotalMinutes - startTotalMinutes - breakTime) / 60;
+
+        const hourlyWage = localStorage.getItem("hourlyWage") || 10030;
+        const pay = workHours * hourlyWage;
+
+        localStorage.setItem("day-" + originalDay, JSON.stringify({
+            pay: pay,
+            hours: workHours
+        }));
+
+        day.style.background = "#8b5cf6";
+        day.style.color = "white";
+
+        day.innerHTML = `
+    ${originalDay}
     <br>
-    ₩${pay.toLocaleString()}
+    ₩${Math.round(pay).toLocaleString()}
 `;
+
     });
 });
 </script>
 </body>
-</html>
+</html> 

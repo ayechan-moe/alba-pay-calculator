@@ -13,21 +13,21 @@
 
     <div class="summary-card">
         <p>이번 달 총 급여</p>
-        <h2>₩90,270</h2>
+        <h2 id="analysisPay">₩0</h2>
     </div>
     <div class="summary-card">
         <p>총 근무 시간</p>
-        <h2>54시간</h2>
+        <h2 id="analysisHours">0시간</h2>
     </div>
 
     <div class="summary-card">
         <p>월 목표 금액</p>
-        <h2>₩1,000,000</h2>
+        <h2 id="analysisGoal">₩1,000,000</h2>
     </div>
 
     <div class="summary-card">
         <p>목표 달성률</p>
-        <h2 id="progressNumber">9%</h2>
+        <h2 id="progressNumber">0%</h2>
 
         <div class="progress-bar">
             <div id="progressBar" class="progress-fill"></div>
@@ -38,7 +38,7 @@
 
     <div class="summary-card">
         <p>남은 목표 금액</p>
-        <h2>₩909,730</h2>
+        <h2 id="remainingGoal">₩0</h2>
     </div>
     <div class="summary-card">
        <p>🏆 이번 달 배지</p>
@@ -47,21 +47,58 @@
 
     <a href="index.html" class="back-btn">🏠 홈으로</a>
 </div>
-<script>
-const progress = 60;
-document.getElementById("progressNumber").textContent = progress + "%";
-document.getElementById("progressBar").style.width = progress + "%";
-const message = document.getElementById("goalMessage");
 
-if (progress < 50) {
-    message.textContent = "아직 시작 단계예요. 조금씩 쌓아가요 💜";
-} else if (progress < 80) {
-    message.textContent = "절반 이상 달성했어요! 조금만 더 힘내요 🔥";
-} else if (progress < 100) {
-    message.textContent = "목표가 거의 눈앞이에요! ✨";
-} else {
-    message.textContent = "축하합니다! 목표를 달성했어요 🎉";
+<script>
+let totalPay = 0;
+let totalHours = 0;
+
+for (let i = 1; i <= 31; i++) {
+    const data = localStorage.getItem("day-" + i);
+
+    if (data) {
+        const record = JSON.parse(data);
+        totalPay += record.pay;
+        totalHours += record.hours;
+    }
 }
+
+const monthlyGoal =
+    Number(localStorage.getItem("monthlyGoal")) || 1000000;
+
+const progress = Math.min(Math.round((totalPay / monthlyGoal) * 100), 100);
+const remaining = Math.max(monthlyGoal - totalPay, 0);
+
+document.getElementById("analysisPay").textContent =
+    "₩" + Math.round(totalPay).toLocaleString();
+
+document.getElementById("analysisHours").textContent =
+    totalHours.toFixed(1) + "시간";
+
+document.getElementById("analysisGoal").textContent =
+    "₩" + monthlyGoal.toLocaleString();
+
+document.getElementById("progressNumber").textContent =
+    progress + "%";
+
+document.getElementById("progressBar").style.width =
+    progress + "%";
+
+document.getElementById("remainingGoal").textContent =
+    "₩" + Math.round(remaining).toLocaleString();
+
+    Math.min(Math.round((totalPay / monthlyGoal) * 100), 100);
+
+document.getElementById("analysisPay").textContent =
+    "₩" + Math.round(totalPay).toLocaleString();
+
+document.getElementById("analysisHours").textContent =
+    totalHours.toFixed(1) + "시간";
+
+document.getElementById("analysisGoal").textContent =
+    "₩" + monthlyGoal.toLocaleString();
+
+document.getElementById("progressNumber").textContent =
+    progress + "%";
 </script>
 </body>
 </html>

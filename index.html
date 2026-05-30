@@ -12,12 +12,12 @@
 
         <div class="summary-card">
             <p>이번 달 예상 급여</p>
-            <h2>₩0</h2>
+            <h2 id="homePay">₩0</h2>
         </div>
 
         <div class="summary-card">
             <p>총 근무 시간</p>
-            <h2>0시간</h2>
+            <h2 id="homeHours">0시간</h2>
         </div>
 
         <div class="menu">
@@ -26,5 +26,21 @@
             <a href="settings.html">⚙️ 설정</a>
         </div>
     </div>
+    <script>
+let totalPay = 0;
+let totalHours = 0;
+
+for (let i = 1; i <= 31; i++) {
+    const data = localStorage.getItem("day-" + i);
+    if (data) {
+        const record = JSON.parse(data);
+        totalPay += record.pay;
+        totalHours += record.hours;
+    }
+}
+
+document.getElementById("homePay").textContent = "₩" + Math.round(totalPay).toLocaleString();
+document.getElementById("homeHours").textContent = totalHours.toFixed(1) + "시간";
+</script>
 </body>
 </html>
