@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset="UTF-8">
     <title>알바페이 캘린더</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <div class="app">
         <h1>알바페이 캘린더</h1>
@@ -27,20 +29,21 @@
         </div>
     </div>
     <script>
-let totalPay = 0;
-let totalHours = 0;
+        let totalPay = 0;
+        let totalHours = 0;
 
-for (let i = 1; i <= 31; i++) {
-    const data = localStorage.getItem("day-" + i);
-    if (data) {
-        const record = JSON.parse(data);
-        totalPay += record.pay;
-        totalHours += record.hours;
-    }
-}
+        for (let i = 1; i <= 31; i++) {
+            const data = localStorage.getItem("day-" + i);
+            if (data) {
+                const record = JSON.parse(data);
+                totalPay += record.pay;
+                totalHours += record.hours;
+            }
+        }
 
-document.getElementById("homePay").textContent = "₩" + Math.round(totalPay).toLocaleString();
-document.getElementById("homeHours").textContent = totalHours.toFixed(1) + "시간";
-</script>
+        document.getElementById("homePay").textContent = "₩" + Math.round(totalPay).toLocaleString();
+        document.getElementById("homeHours").textContent = totalHours.toFixed(1) + "시간";
+    </script>
 </body>
+
 </html>
