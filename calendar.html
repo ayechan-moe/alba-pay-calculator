@@ -62,7 +62,8 @@ const endHour = parseInt(end.split(":")[0]);
 
 const workHours = endHour - startHour - (breakTime / 60);
 
-const pay = workHours * 10030;
+const hourlyWage = localStorage.getItem("hourlyWage") || 10030;
+const pay = workHours * hourlyWage;
 
 day.style.background = "#8b5cf6";
 day.style.color = "white";
