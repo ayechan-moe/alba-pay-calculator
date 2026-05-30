@@ -55,9 +55,11 @@
 
 <script>
 const days = document.querySelectorAll(".day");
+const today = new Date();
+const monthKey = today.getFullYear() + "-" + (today.getMonth() + 1);
 days.forEach(day => {
     const dayNumber = day.textContent;
-    const savedData = localStorage.getItem("day-" + dayNumber);
+    const savedData = localStorage.getItem(monthKey + "-day-" + dayNumber);
 
     if (savedData) {
         const data = JSON.parse(savedData);
@@ -74,11 +76,11 @@ days.forEach(day => {
   day.addEventListener("click", () => {
     const originalDay = day.textContent.split("₩")[0].trim();
 
-    if (localStorage.getItem("day-" + originalDay)) {
+    if (localStorage.getItem(monthKey + "-day-" + originalDay)) {
         const choice = confirm("이 날짜의 기록을 삭제할까요?");
 
         if (choice) {
-            localStorage.removeItem("day-" + originalDay);
+            localStorage.removeItem(monthKey + "-day-" + originalDay);
             day.innerHTML = originalDay;
             day.style.background = "rgba(255,255,255,0.1)";
             day.style.color = "white";
@@ -113,7 +115,7 @@ days.forEach(day => {
     const hourlyWage = localStorage.getItem("hourlyWage") || 10030;
     const pay = workHours * hourlyWage;
 
-    localStorage.setItem("day-" + originalDay, JSON.stringify({
+    localStorage.setItem(monthKey + "-day-" + originalDay, JSON.stringify({
         pay: pay,
         hours: workHours
     }));
